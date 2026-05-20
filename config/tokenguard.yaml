@@ -1,0 +1,63 @@
+# TokenGuard v2 Configuration
+# Place this file at ~/.tokenguard/config.yaml
+
+proxy:
+  host: 127.0.0.1
+  port: 9100
+
+budget:
+  rpm: 5
+  daily_requests: 500
+  daily_tokens: 1000000
+  safety_margin_pct: 0.90
+  min_interval_seconds: 13.0
+
+cache:
+  l1_max_size: 1000
+  l1_ttl_seconds: 3600
+  l2_enabled: true
+  l2_ttl_seconds: 86400
+
+compression:
+  enabled: true
+  max_messages: 10
+  strip_sections: true
+  dedup: true
+
+providers:
+  openrouter:
+    base_url: https://openrouter.ai/api/v1
+    api_key_env: OPENROUTER_API_KEY
+    default_model: deepseek/deepseek-v4-flash:free
+    enabled: true
+
+  ollama_cloud:
+    base_url: https://ollama.com/v1
+    api_key_env: OLLAMA_API_KEY
+    default_model: qwen3-coder:480b
+    enabled: true
+
+  groq:
+    base_url: https://api.groq.com/openai/v1
+    api_key_env: GROQ_API_KEY
+    default_model: llama-3.3-70b-versatile
+    enabled: false
+
+  google:
+    base_url: https://generativelanguage.googleapis.com/v1beta/openai
+    api_key_env: GOOGLE_API_KEY
+    default_model: gemini-2.0-flash
+    enabled: false
+
+  ollama:
+    base_url: http://localhost:11434/v1
+    api_key_env: OLLAMA_API_KEY
+    default_model: llama3
+    enabled: false
+
+provider_priority:
+  - openrouter
+  - ollama_cloud
+  - groq
+  - google
+  - ollama
